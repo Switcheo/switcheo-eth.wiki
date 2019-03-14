@@ -15,6 +15,7 @@ function createSwap(
 )
 ```
 Only invokable by the contract's specified coordinator. 
+
 If this function is successfully invoked, then the specified amount and fee amount will be subtracted from the maker's balance and locked in the contract. A reference to this swap will be created and the key to this reference will be the hashedSecret.
 
 # executeSwap
@@ -25,6 +26,7 @@ function executeSwap (
 )
 ```
 Invokable by any address.
+
 If this function is successfully invoked, then the previously locked amount from the swap maker will be transferred to the previously specified swap taker. The fee amount will also be transferred to the contract's specified operator. The swap will be cleared so that it cannot be re-executed.
 This function is invokable even if the previously specified expiryTime has passed.
 
@@ -42,6 +44,7 @@ function cancelSwap (
 )
 ```
 Invokable by any address.
+
 If this function is successfully invoked, then the previously locked amount and (fee amount - cancel fee amount) from the swap maker will be unlocked and become spendable by the swap maker. The cancel fee amount will be transferred to the contract's specified operator. The swap will be marked as cancelled and can no longer be executed. This function can only be invoked after the previously specified expiryTime has passed.
 
 
